@@ -12,6 +12,12 @@ You can order print and electronic versions of *Think Python 3e* from
 
 The home page for the book is at [Green Tea Press](http://thinkpython.com).
 
+Try `structshape.py` to see readable descriptions of nested Python containers.
+
+Run it now, within your browser:
+
+[![Run the container-shape example on env.now](https://env.now/badges/run-now.svg)](https://env.now/bash+python/gh/AllenDowney/ThinkPython?entrypoint=structshape.py)
+
 ## Quizzes for instructors
 
 A multiple-choice quiz for each chapter, and a summative quiz for the whole book, ready to import into Canvas, Moodle or Brightspace: see [`quizzes/`](quizzes/).
