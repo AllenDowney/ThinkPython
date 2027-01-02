@@ -2,7 +2,7 @@
 
 Numbered tasks for tracking work. Each task has a permanent number; add new tasks at the end. Update status as work progresses.
 
-### Current focus (2026-10-30)
+### Current focus (2027-01-02)
 
 - **Task 1:** Chapter 18 `Counter` example produces nonsense output ([#78](https://github.com/AllenDowney/ThinkPython/issues/78)) — **done**; published, answered, closed.
 - **Task 2:** Chapter 17 `has_pair` exercise gives the wrong outline ([#76](https://github.com/AllenDowney/ThinkPython/issues/76)) — **done**; published, answered, closed.
@@ -22,8 +22,9 @@ Numbered tasks for tracking work. Each task has a permanent number; add new task
 - **Task 16:** Quizzes that LMSs can import ([plan](planning/lms_quizzes.md)) — **in progress**; questions fixed, **published** to [`quizzes/`](quizzes/) 2026-11-06; [website page](https://allendowney.github.io/ThinkPython/quizzes.html) live; Moodle and Brightspace untested.
 - **Task 17:** Teaching materials for instructors ([plan](planning/teaching_materials.md)) — **planning**; first step, list what teachers have asked for.
 - **Task 18:** Archive and mine the old Software Design materials ([plan](planning/course_archive.md)) — **planning**; sources surveyed (most on an external drive), 418 questions cataloged; every chapter mined into a verified private bank (`ThinkPythonTeaching/bank/`), 10 questions added to the public quizzes; feeds Task 17.
+- **Task 19:** Reader reports and Windows CI, 2026-12-28 to 2027-01-01 — **done**; Chapter 5 `make_turtle` import, Chapter 13 shell calls replaced with Python, published.
 
-**No issues or PRs are open** (2026-11-06), in this repo, ThinkPythonSolutions or ThinkPython2.
+**No issues or PRs are open** (2027-01-02), in this repo or ThinkPythonSolutions. The last PR, [#81](https://github.com/AllenDowney/ThinkPython/pull/81), was promotional spam for env.now, one of a batch sent to many Python repos; closed without comment 2026-12-28.
 
 ### How this repo fits together
 
@@ -89,7 +90,7 @@ and now shows `Counter({'a': 4, 'n': 3, 'b': 2, 's': 1})`, the summed counts the
 
 - [x] Remove the stray test cell that rebound `counter`
 - [x] Re-execute `soln/chap18.ipynb` so the stored output shows the summed counts
-- [ ] Check the subtraction / union / intersection follow-ons in the same section for the same stale-binding problem
+- [x] Check the subtraction / union / intersection follow-ons in the same section for the same stale-binding problem — nothing to check: the section demonstrates only `+` and leaves the other operators to the exercises. The one later comparison, `Counter(word) <= Counter(letters)`, builds fresh objects (checked 2027-01-02)
 - [x] Rebuild `chapters/`, `blank/`, `jb/`
 - [x] Reply on #78 and close
 
@@ -137,7 +138,7 @@ The "largest first" requirement is load-bearing and was previously undocumented:
 - [x] Decide the intended shape: the outline now gives `has_pair(self)`
 - [x] Fix the scaffolding cell in `soln/chap17.ipynb`
 - [x] Document `check_sets` so the solution is readable on its own
-- [ ] Sweep the rest of Chapter 17's `%%add_method_to` exercises for the same stub/test mismatch (`has_full_house` uses the same pattern)
+- [x] Sweep the rest of Chapter 17's `%%add_method_to` exercises for the same stub/test mismatch (`has_full_house` uses the same pattern) — all clean: the outlines for `find_winner`, `has_flush`, `has_straight`, `has_straightflush` and `has_full_house` each name the method their tests call (checked 2027-01-02)
 - [x] Rebuild and publish
 - [x] Reply on #76 and close
 
@@ -260,10 +261,10 @@ FAILED chap08.ipynb::chap08.ipynb
 
 ### Scope
 
-- [ ] Make `download()` fail loudly when the fetch fails, instead of leaving the next cell to raise `FileNotFoundError` on a missing file
-- [ ] Decide the CI strategy: retry with backoff, mirror the three texts under a stable URL we control, or mark Gutenberg-dependent notebooks and let them fail soft in CI
-- [ ] Confirm the repo's other runtime downloads (`words.txt`, `structshape.py`, `jupyturtle.py` — all on `raw.githubusercontent.com`) are not exposed the same way
-- [ ] Turn on a failure notification for the scheduled run
+- [x] Make `download()` fail loudly when the fetch fails, instead of leaving the next cell to raise `FileNotFoundError` on a missing file — it already does: `urlretrieve` raises on an HTTP error. The silent failure was chapter 8's `!wget`, a shell call whose failure does not stop the notebook, replaced with `download()` 2026-10-14. Chapter 13's `!unzip` failed the same way on 2027-01-01 (Task 19)
+- [x] Decide the CI strategy: retry with backoff, mirror the three texts under a stable URL we control, or mark Gutenberg-dependent notebooks and let them fail soft in CI — mirrored in this repo (2026-10-14)
+- [x] Confirm the repo's other runtime downloads (`words.txt`, `structshape.py`, `jupyturtle.py` — all on `raw.githubusercontent.com`) are not exposed the same way — all on GitHub, which does not block CI (checked 2027-01-02): 49 from this repo, `jupyturtle.py` from a `ramalho/jupyturtle` release in chapters 4, 5 and 16, and one odd one out, chapter 18's `words.txt` from the 2nd-edition repo (`ThinkPython2/master/code/words.txt`). That file is byte-identical to ours and the other seven chapters fetch ours; pointed at ours 2027-01-02 (Task 19)
+- [x] Turn on a failure notification for the scheduled run — GitHub's default email to the workflow's owner works: Allen saw the failed monthly run of 2027-01-01
 
 ### Out of scope (for first pass)
 
@@ -448,8 +449,8 @@ The writers were included, not just the readers: writing non-ASCII to a cp1252 d
 fails the same way. `words.txt` was deliberately left alone — it is ASCII, so it reads
 correctly under either encoding, and it is the file the simple teaching examples use.
 
-Still open: adding `windows-latest` back to the CI matrix to confirm this from the
-outside rather than by reasoning about cp1252.
+`windows-latest` rejoined the CI matrix on 2026-10-14 (Task 5) and passes without
+`PYTHONUTF8`. It caught a different Windows problem on 2027-01-01 (Task 19).
 
 **Original analysis**
 
@@ -475,10 +476,10 @@ pg1184.txt   UnicodeDecodeError -- byte 0x9d at offset 6927
 
 ### Scope
 
-- [ ] Decide whether the book teaches `encoding='utf-8'` when reading downloaded text, and if so where it is introduced
-- [ ] Apply it to chapters 8, 11 and 12
-- [ ] Add `windows-latest` back to the CI matrix once the chapters pass without `PYTHONUTF8`
-- [ ] Check whether any reader has already reported this
+- [x] Decide whether the book teaches `encoding='utf-8'` when reading downloaded text, and if so where it is introduced
+- [x] Apply it to chapters 8, 11 and 12
+- [x] Add `windows-latest` back to the CI matrix once the chapters pass without `PYTHONUTF8`
+- [x] Check whether any reader has already reported this — no GitHub issue, open or closed, mentions encoding, `UnicodeDecodeError`, cp1252 or Windows (checked 2027-01-02)
 
 ---
 
@@ -657,3 +658,24 @@ The book's 82 printed `thinkpython.com/code/…` links go to the **2nd edition's
 - [x] Mine the remaining chapters (7, 8, 12, 13, 18) — 2026-11-06; 2 more public quiz additions
 - [ ] Allen: check the MLA rules paraphrased in `ch18-sort-entries` against the handbook
 - [ ] Turn the reviewed bank into the material teachers get (Task 17)
+
+---
+
+## Task 19: Reader reports and Windows CI, 2026-12-28 to 2027-01-01
+
+**Status:** Done 2027-01-01, published.
+
+**Chapter 5 `make_turtle` (reported by email 2027-01-01, by an AI assistant writing for a reader):** the exercises imported only `forward, left, right, back` from `jupyturtle`; `make_turtle` was imported in the next cell, a `# Solution` cell that is blanked for readers. So in `chapters/` and on the website, the Koch, snowflake and Sierpinski cells raised `NameError`. `make tests` could not catch it, because it runs `soln/`, where the solution cell supplies the import. Fixed by adding `make_turtle` to the first import and removing the one in the solution cell (`9d17f4f`). Reply drafted.
+
+**Chapter 13 on Windows:** the monthly CI run of 2027-01-01 failed on Windows only, in chapter 13, with `FileNotFoundError: 'photos'`. The commit it ran on had passed on 2026-12-01; the runner image had moved from `20261123` to `20261213`. The setup cell ran `!unzip -o photos.zip`, a shell call that fails without stopping the notebook, and the new image has no `unzip` on the PATH (not confirmed directly, since nbmake shows only the failing cell; chapter 8's `!head` and `!tail` still work, because they come from Git's Unix tools). Readers running Jupyter on Windows have no `unzip` either. Replaced with `shutil.unpack_archive('photos.zip')`, and the commented-out `!rm -rf photos/` with a commented-out `shutil.rmtree` (`08dcbce`). The later `!rm -f photo_info/captions.bak` became `os.remove` behind an `os.path.exists` check (`e41ad92`); that file is written only by `dbm.dumb`, the fallback Windows uses. All three cells are `remove-cell`, so print is unchanged. Tested with fake `unzip` and `rm` on the PATH; CI passes on all three platforms.
+
+**Other 2nd-edition email (2026-12-28):** a reader pointed out that 2e lists 33 keywords, before Python 3.7 made `async` and `await` reserved. The 3rd edition already lists 35. Answered.
+
+### Scope
+
+- [x] Chapter 5: import `make_turtle` with the other turtle functions
+- [x] Chapter 13: replace `!unzip`, `!rm -rf` and `!rm -f` with Python
+- [x] Chapter 18: download `words.txt` from this repo, not the 2nd-edition repo (2027-01-02)
+- [x] Publish (`update.py`, three times)
+
+Not changed: chapter 8's `!head` and `!tail` cells. They are examples readers see in the book, not setup, so replacing them would change the text. They work on Windows only where Git's Unix tools are on the PATH.
